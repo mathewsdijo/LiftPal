@@ -14,19 +14,6 @@ icons/                App icons
 ```
 There are no external dependencies or CDNs: the charts are inline SVG, and the spreadsheet code is built in.
 
-## Host on GitHub Pages
-1. Create a new GitHub repository, for example `liftpal`.
-2. Upload **the contents** of this folder to the root of the repo, keeping the `js/` and `icons/` folders.
-3. Go to **Settings → Pages → Build and deployment**, set **Source: Deploy from a branch**, then **Branch: main / (root)** → **Save**.
-4. After a minute or two, the app is live at `https://<your-username>.github.io/liftpal/`.
-
-You can also drag the folder onto **Netlify Drop** (app.netlify.com/drop). The app must be served over **HTTPS** for offline mode and installation to work.
-
-## Add to your iPhone home screen
-1. Open the URL in **Safari**.
-2. Tap **Share**, then **Add to Home Screen**, then **Add**.
-3. Launch LiftPal from the icon. It opens full-screen like a native app.
-
 Note: iOS keeps separate storage for Safari and the home-screen app. Log your workouts in the home-screen app, and use **Export** regularly as a backup.
 
 ## Using the app
