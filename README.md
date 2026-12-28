@@ -13,11 +13,6 @@ sw.js             Service worker (offline support)
 icons/            App icons
 ```
 
-## Updating your GitHub Pages site
-1. In the `liftpal` repo, choose **Add file → Upload files**.
-2. Drag in **all** of these files and folders, replacing the old ones, then **Commit**.
-3. Wait about a minute, then fully close the home-screen app and open it again. If you still see the old version, close and reopen it once more.
-
 Workouts you already logged are kept and upgraded automatically.
 
 ## Logging a workout
