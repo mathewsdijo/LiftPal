@@ -1,37 +1,51 @@
 # LiftPal – Workout Tracker (PWA)
 
-LiftPal is a mobile-first workout tracker for solo and buddy sessions. It runs as a static web app that you can add to your iPhone home screen. All data stays on your device in IndexedDB. There's no login and no backend, and the app works offline.
+LiftPal is a mobile-first workout tracker for solo and buddy sessions. It runs as a static web app (no backend or login) that you add to your iPhone home screen. Data is stored on the device in IndexedDB, and the app works offline.
 
 ## Files
 ```
-index.html            App shell
-styles.css            Dark, iOS-style UI
-js/app.js             App logic (feed, logging, progress, settings, import/export)
-js/xlsx-lite.js       Built-in .xlsx/.csv reader & writer (no external libraries)
-manifest.json         PWA manifest
-sw.js                 Service worker (offline support)
-icons/                App icons
+index.html        App shell
+styles.css        Dark, iOS-style UI
+js/app.js         App logic
+js/xlsx-lite.js   Built-in .xlsx/.csv reader & writer (no external libraries)
+manifest.json     PWA manifest
+sw.js             Service worker (offline support)
+icons/            App icons
 ```
-There are no external dependencies or CDNs: the charts are inline SVG, and the spreadsheet code is built in.
 
-Note: iOS keeps separate storage for Safari and the home-screen app. Log your workouts in the home-screen app, and use **Export** regularly as a backup.
+## Updating your GitHub Pages site
+1. In the `liftpal` repo, choose **Add file → Upload files**.
+2. Drag in **all** of these files and folders, replacing the old ones, then **Commit**.
+3. Wait about a minute, then fully close the home-screen app and open it again. If you still see the old version, close and reopen it once more.
 
-## Using the app
-- **Feed:** shows a summary card (workouts, total volume and streak for This Week, This Month or All Time), All / Solo / Buddy filter pills, and sessions grouped by date. Tap a session to see details, edit it or delete it.
-- **"+" (Log Workout):** use the Solo | Buddy toggle, enter a name, date, time and notes, then add exercises from a searchable list or create your own. Log reps × weight per set with "+ Add set" and "Copy last set". Each exercise shows "Last time", and volume and estimated 1RM update as you type.
-- **Progress:** filter by mode and range (1M/3M/6M/1Y/All). Pick an exercise to see estimated 1RM and volume charts, plus a sessions-per-week chart (Solo/Buddy stacked), personal records and all-time totals.
-- **Settings:** set the unit label (lb/kg), export or import data, download templates, or clear all data.
+Workouts you already logged are kept and upgraded automatically.
 
-**Calculations:** set volume = reps × weight. Estimated 1RM uses the Epley formula, weight × (1 + reps/30), taken from the best set; a 1-rep set uses the weight lifted.
+## Logging a workout
+- **Solo | Buddy toggle.** Buddy mode shows **Me** and **Buddy** side by side for every set. Solo mode shows one person.
+- **Equipment chips** on each exercise. The app picks a sensible default and remembers whatever you choose for each exercise.
+  - **Bar + plates:** tap the weight box to open the plate calculator. Pick the bar (45 / 35 / 25 / 15 lb, no bar, or custom), then tap plates to add **one side**. Total = bar + 2 × plates per side. Tap "Same as before" to reuse the previous set's plates.
+  - **Dumbbell / Kettlebell / Cable / Bodyweight:** type the weight. For dumbbells, enter the weight of one dumbbell.
+- **Reps are optional.** The main thing tracked is weight per set. Volume (weight × reps) and estimated 1RM (Epley) are only calculated for sets with reps.
+- **+ Set / Copy last / Superset.** "Superset" links another exercise to the last set, with its own weight (and equipment) for Me and Buddy.
 
-## Spreadsheet format (download / upload)
-Each row is one set:
+## Progress
+Use the **Me | Buddy** toggle to switch whose progress is shown. The page includes:
+- a top-weight chart, plus estimated 1RM and volume charts when reps are logged
+- sessions per week
+- personal records (heaviest weight)
+- all-time totals
 
-`SessionID, Date, Time, SessionName, Mode (Solo/Buddy), Exercise, SetNumber, Reps, Weight (lb), SetVolume, Est1RM, SessionNotes`
+## Spreadsheet (download / upload)
+Each row is one set for one person:
 
-- **Export** to .xlsx or .csv from the **⋯** menu or Settings. On iPhone, the Share sheet opens so you can choose **Save to Files**.
-- **Import** a .xlsx or .csv file. A preview shows **New / Updated / Duplicate** sessions before anything is saved. Rows are matched by `SessionID`. Updated sessions are only overwritten if you turn on the overwrite switch.
-- **Adding rows in Excel:** reuse a SessionID to group sets into one session, or leave it blank and rows with the same Date + Time + SessionName are grouped automatically. Date, Exercise and Reps are required. SetVolume and Est1RM are recalculated by the app, so you can leave them blank.
+`SessionID, Date, Time, SessionName, Mode, Exercise, Equipment, SetNumber, Person (Me/Buddy), Weight (lb), Reps, BarWeight, PlatesPerSide, SupersetOf, SetVolume, Est1RM, SessionNotes`
 
-## Updating the app later
-After changing any file, edit `sw.js` and change `const CACHE = 'liftpal-v1'` to `'liftpal-v2'` (and so on), then re-upload. Your workout data isn't affected.
+- **PlatesPerSide** looks like `45+10`.
+- **SupersetOf** names the main exercise when the row is a superset partner (same SetNumber).
+- **Import** shows New / Updated / Duplicate sessions before anything is saved. Existing sessions are only overwritten if you turn that on.
+- Files from the earlier version (without Person or Equipment columns) still import. Those rows are treated as "Me".
+
+## Hosting from scratch
+GitHub repo → upload these files to the root → **Settings → Pages → Deploy from a branch → main / (root)**. Then open the site in Safari, tap **Share → Add to Home Screen**.
+
+When you change files later, bump `CACHE` in `sw.js` (for example to `liftpal-v3`).

@@ -1,6 +1,6 @@
 /* LiftPal service worker – network-first for app files, falls back to cache when offline.
    Bump CACHE when you deploy changes. Workout data lives in IndexedDB and is never touched here. */
-const CACHE = 'liftpal-v1';
+const CACHE = 'liftpal-v2';
 const ASSETS = ['./', './index.html', './styles.css', './js/app.js', './js/xlsx-lite.js', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 

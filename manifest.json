@@ -1,7 +1,7 @@
 {
   "name": "LiftPal – Workout Tracker",
   "short_name": "LiftPal",
-  "description": "Track solo and buddy workouts, volume, estimated 1RM and progress.",
+  "description": "Track solo and buddy workouts, weights per set, volume and progress.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
